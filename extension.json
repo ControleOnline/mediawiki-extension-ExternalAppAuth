@@ -1,0 +1,148 @@
+{
+	"name": "ExternalAppAuth",
+	"version": "1.0.0",
+	"author": [
+		"Controle Online"
+	],
+	"url": "https://github.com/ControleOnline/mediawiki-extension-ExternalAppAuth",
+	"descriptionmsg": "externalappauth-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.39.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\ExternalAppAuth\\": "src/"
+	},
+	"MessagesDirs": {
+		"ExternalAppAuth": [
+			"i18n"
+		]
+	},
+	"AuthManagerAutoConfig": {
+		"primaryauth": {
+			"ExternalAppPrimaryAuthenticationProvider": {
+				"class": "MediaWiki\\Extension\\ExternalAppAuth\\ExternalAppPrimaryAuthenticationProvider",
+				"services": [
+					"HttpRequestFactory",
+					"UserGroupManager",
+					"UserNameUtils",
+					"UserIdentityLookup",
+					"UserOptionsManager",
+					"DBLoadBalancer"
+				],
+				"sort": 50
+			}
+		}
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\ExternalAppAuth\\Hooks",
+			"services": [
+				"MainConfig",
+				"TitleFactory",
+				"PermissionManager"
+			]
+		}
+	},
+	"Hooks": {
+		"TitleReadWhitelist": "main",
+		"BeforeInitialize": "main",
+		"AuthChangeFormFields": "main"
+	},
+	"config": {
+		"ExternalAppAuthEndpoint": {
+			"value": "",
+			"description": "URL of the external application's credential check endpoint (HTTP POST, JSON). Empty disables the extension's login."
+		},
+		"ExternalAppAuthSecret": {
+			"value": "",
+			"description": "Shared secret sent in the ExternalAppAuthSecretHeader header (at least 32 characters). Set it from the environment, e.g. getenv( 'WIKI_AUTH_SECRET' ). Never commit it."
+		},
+		"ExternalAppAuthSecretHeader": {
+			"value": "X-Wiki-Secret",
+			"description": "Name of the HTTP header carrying the shared secret."
+		},
+		"ExternalAppAuthAllowInsecureEndpoint": {
+			"value": false,
+			"description": "Allow a non-HTTPS endpoint (only for local development)."
+		},
+		"ExternalAppAuthTimeout": {
+			"value": 10,
+			"description": "Timeout, in seconds, of the call to the endpoint."
+		},
+		"ExternalAppAuthRequestFields": {
+			"value": {
+				"identifier": "identifier",
+				"password": "password"
+			},
+			"description": "JSON body keys sent to the endpoint for the login name and the password."
+		},
+		"ExternalAppAuthResponseFields": {
+			"value": {
+				"id": "user.id",
+				"name": "user.name",
+				"email": "user.email",
+				"profile": "user.profile"
+			},
+			"description": "Dot paths, in the endpoint's JSON response, of the user's stable id, display name, e-mail and profile (a string or a list of strings). id is required."
+		},
+		"ExternalAppAuthRejectStatuses": {
+			"value": [ 401, 403, 404, 422 ],
+			"description": "HTTP statuses meaning 'these credentials are not valid in the external application'. Any other non-200 status is treated as the application being unavailable. Note: the reference server answers 404 when it has no secret configured; remove 404 from this list if you prefer that to show as 'unavailable'."
+		},
+		"ExternalAppAuthThrottleStatuses": {
+			"value": [ 429 ],
+			"description": "HTTP statuses meaning 'too many attempts'."
+		},
+		"ExternalAppAuthLocalFallback": {
+			"value": true,
+			"description": "When the application rejects the credentials, abstain so that local wiki accounts (installer admin, bots) can still log in with their local password. If false, the login fails."
+		},
+		"ExternalAppAuthGroupMap": {
+			"value": {},
+			"description": "Profile in the external application => wiki group (string) or groups (list). On every login the user's managed groups (all groups in this map) are synchronized with the current profile."
+		},
+		"ExternalAppAuthRequireMappedProfile": {
+			"value": true,
+			"description": "When ExternalAppAuthGroupMap is not empty, refuse users whose profile is not in the map."
+		},
+		"ExternalAppAuthUsernameFormat": {
+			"value": "$name ($id)",
+			"description": "Wiki username of a new account. Placeholders: $name, $id. The account stays linked to the external id, so a later change of name in the application does not create a new account."
+		},
+		"ExternalAppAuthAdoptExistingAccounts": {
+			"value": false,
+			"description": "If a wiki account with the formatted name already exists but is not linked to the external id, link it (use once when migrating from another integration). If false, the login fails to avoid taking over a local account."
+		},
+		"ExternalAppAuthSyncUserInfo": {
+			"value": true,
+			"description": "Copy the real name and e-mail returned by the application to the wiki account on every login."
+		},
+		"ExternalAppAuthPublicNamespaces": {
+			"value": [],
+			"description": "Namespace numbers anyone may read even when the wiki is closed ($wgGroupPermissions['*']['read'] = false)."
+		},
+		"ExternalAppAuthPublicPages": {
+			"value": [],
+			"description": "Page titles anyone may read even when the wiki is closed (same as $wgWhitelistRead)."
+		},
+		"ExternalAppAuthRedirectAnonymous": {
+			"value": true,
+			"description": "Send anonymous visitors of a page they cannot read straight to Special:UserLogin (with returnto) instead of the 'login required' page."
+		},
+		"ExternalAppAuthAppName": {
+			"value": "",
+			"description": "Name of the external application shown on the login form. Empty uses a generic text."
+		},
+		"ExternalAppAuthPasswordResetUrl": {
+			"value": "",
+			"description": "Link shown on the login form to reset the password in the external application."
+		},
+		"ExternalAppAuthSignupUrl": {
+			"value": "",
+			"description": "Link shown on the login form to create an account in the external application."
+		}
+	},
+	"manifest_version": 2
+}

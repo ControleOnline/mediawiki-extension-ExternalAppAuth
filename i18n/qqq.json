@@ -1,0 +1,19 @@
+{
+	"@metadata": {
+		"authors": [
+			"Controle Online"
+		]
+	},
+	"externalappauth-desc": "{{desc|name=ExternalAppAuth|url=https://github.com/ControleOnline/mediawiki-extension-ExternalAppAuth}}",
+	"externalappauth-appname-default": "Used as $1 in the other messages when $wgExternalAppAuthAppName is empty.",
+	"externalappauth-username": "Label of the login field. $1 - name of the external application.",
+	"externalappauth-username-help": "Help of the login field. $1 - name of the external application.",
+	"externalappauth-password": "Label of the password field. $1 - name of the external application.",
+	"externalappauth-password-help": "Help of the password field. $1 - name of the external application.",
+	"externalappauth-unavailable": "Login error when the external application cannot be reached or answers unexpectedly. $1 - name of the external application.",
+	"externalappauth-throttled": "Login error when the external application reports too many attempts.",
+	"externalappauth-noaccess": "Login error when the user's profile is not mapped to any wiki group.",
+	"externalappauth-namecollision": "Login error when the generated username belongs to an unlinked wiki account.",
+	"externalappauth-link-password-reset": "Link on the login form. $1 - name of the external application.",
+	"externalappauth-link-signup": "Link on the login form. $1 - name of the external application."
+}

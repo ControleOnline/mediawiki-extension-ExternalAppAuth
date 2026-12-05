@@ -1,0 +1,19 @@
+{
+	"@metadata": {
+		"authors": [
+			"Controle Online"
+		]
+	},
+	"externalappauth-desc": "Fecha a wiki atrás do login de uma aplicação externa: as credenciais são validadas de servidor para servidor e o perfil na aplicação define os grupos da wiki.",
+	"externalappauth-appname-default": "a aplicação",
+	"externalappauth-username": "Login de $1",
+	"externalappauth-username-help": "O e-mail, telefone ou usuário que você usa em $1.",
+	"externalappauth-password": "Senha de $1",
+	"externalappauth-password-help": "A mesma senha que você usa em $1.",
+	"externalappauth-unavailable": "Não foi possível validar o seu login em $1 agora. Tente de novo em alguns minutos.",
+	"externalappauth-throttled": "Muitas tentativas. Tente de novo em alguns minutos.",
+	"externalappauth-noaccess": "A sua conta não tem acesso a esta wiki.",
+	"externalappauth-namecollision": "Não foi possível criar a sua conta na wiki porque o nome já está em uso. Fale com os administradores da wiki.",
+	"externalappauth-link-password-reset": "Esqueceu a senha? Redefina em $1",
+	"externalappauth-link-signup": "Não tem conta? Cadastre-se em $1"
+}
